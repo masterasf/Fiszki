@@ -111,6 +111,7 @@ button:hover{ background:#2e59d9; }
 </div>
 
 <script>
+// PEŁNA LISTA SŁÓWEK PODZIELONA NA 4 ETAPY
 const stages = {
 1:[
 {eng:"attempt to do something",pl:"próba zrobienia czegoś"},
@@ -224,28 +225,19 @@ const stages = {
 {eng:"think outside the box",pl:"myśleć nieszablonowo"}
 ],
 4:[
-{eng:"be expelled",pl:"zostać wydalonym"},
-{eng:"be off school",pl:"być poza szkołą"},
-{eng:"be tutored",pl:"brać korepetycje"},
-{eng:"citizenship",pl:"obywatelstwo"},
-{eng:"correction tape",pl:"korektor w taśmie"},
-{eng:"clipboard",pl:"podkładka z klipsem"},
-{eng:"compass",pl:"cyrkiel"},
-{eng:"cram",pl:"wkuwać"},
-{eng:"design and technology",pl:"technika"},
-{eng:"drawing pins",pl:"pinezki"},
-{eng:"fall behind with",pl:"mieć zaległości"},
-{eng:"fineliner pen",pl:"cienkopis"},
-{eng:"hole punch",pl:"dziurkacz"},
-{eng:"humanities",pl:"nauki humanistyczne"},
-{eng:"philosophy",pl:"filozofia"},
-{eng:"protractor",pl:"kątomierz"},
-{eng:"ring binder",pl:"segregator"},
-{eng:"set square",pl:"ekierka"},
-{eng:"skip school",pl:"opuszczać lekcje"},
-{eng:"stapler",pl:"zszywacz"},
-{eng:"STEM",pl:"przedmioty ścisłe"},
-{eng:"social studies",pl:"studia społeczne"}
+{eng:"capitalise on sth",pl:"wykorzystać coś na swoją korzyść"},
+{eng:"cultural identity",pl:"tożsamość kulturowa"},
+{eng:"fulfil your potential",pl:"wykorzystać swój potencjał"},
+{eng:"have strict self-control",pl:"mieć dobrą samokontrolę"},
+{eng:"identify with",pl:"identyfikować się z"},
+{eng:"multicultural",pl:"wielokulturowy"},
+{eng:"push your boundaries",pl:"przekraczać swoje granice"},
+{eng:"self-esteem",pl:"poczucie własnej wartości"},
+{eng:"sense of belonging",pl:"poczucie przynależności"},
+{eng:"show leadership",pl:"wykazywać cechy przywódcze"},
+{eng:"social status",pl:"status społeczny"},
+{eng:"superior",pl:"lepszy / ponadprzeciętny"},
+{eng:"think outside the box",pl:"myśleć nieszablonowo"}
 ]
 };
 
@@ -296,18 +288,19 @@ function checkAnswer(button,isCorrect){
 }
 
 function updateProgress(){
-    document.getElementById("progressBar").style.width=(currentIndex/currentStage.length)*100+"%";
+    const total = currentStage.length || 1;
+    document.getElementById("progressBar").style.width=(currentIndex/total)*100+"%";
 }
 
 function finish(){
+    const total = currentStage.length || 1;
     document.getElementById("quiz").style.display="none";
     document.getElementById("result").textContent =
-        `Twój wynik: ${score}/${currentStage.length} (${Math.round(score/currentStage.length*100)}%)`;
+        `Twój wynik: ${score}/${total} (${Math.round(score/total*100)}%)`;
 }
 
 function shuffle(array){ return array.sort(()=>Math.random()-0.5); }
 
 </script>
-
 </body>
 </html>
