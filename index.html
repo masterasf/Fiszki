@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nauka słówek – Quiz Mobilny i Desktop</title>
+<title>Nauka słówek – Quiz Mobilny</title>
 <style>
-/* Global */
 body{
     font-family: Arial, sans-serif;
     background: linear-gradient(135deg,#4e73df,#1cc88a);
@@ -91,7 +90,7 @@ button:hover{ background:#2e59d9; }
 <option value="1">Etap 1 – Motywacja i Rozwój</option>
 <option value="2">Etap 2 – Edukacja i Nauka</option>
 <option value="3">Etap 3 – Relacje i Osobowość</option>
-<option value="4">Etap 4 – Szkoła i Przedmioty</option>
+<option value="4">Etap 4 – Szkoła i Przedmioty / Narzędzia</option>
 </select>
 
 <select id="directionSelect">
@@ -112,12 +111,142 @@ button:hover{ background:#2e59d9; }
 </div>
 
 <script>
-// Lista słówek podzielona na 4 etapy – możesz wypełnić wszystkie 160+ słówek
 const stages = {
-1:[/* słówka Etap 1 */],
-2:[/* słówka Etap 2 */],
-3:[/* słówka Etap 3 */],
-4:[/* słówka Etap 4 */]
+1:[
+{eng:"attempt to do something",pl:"próba zrobienia czegoś"},
+{eng:"be a boost to someone's confidence",pl:"podnieść komuś samoocenę"},
+{eng:"be capable of doing sth",pl:"być zdolnym do zrobienia czegoś"},
+{eng:"be hopeless at",pl:"być beznadziejnym w"},
+{eng:"be motivated",pl:"być zmotywowanym"},
+{eng:"come naturally to someone",pl:"przychodzić komuś naturalnie"},
+{eng:"focus your attention on",pl:"skup swoją uwagę na"},
+{eng:"fulfil a dream",pl:"spełnić marzenie"},
+{eng:"gain experience",pl:"zdobywać doświadczenie"},
+{eng:"get the feel of",pl:"wyczuć coś"},
+{eng:"go downhill",pl:"pogarszać się"},
+{eng:"have the potential to",pl:"mieć potencjał"},
+{eng:"inspire someone",pl:"zainspirować kogoś"},
+{eng:"make all the difference",pl:"zrobić różnicę"},
+{eng:"master",pl:"opanować"},
+{eng:"not getting anywhere",pl:"utknąć w miejscu"},
+{eng:"overcome a problem",pl:"przezwyciężyć problem"},
+{eng:"pick up the basics",pl:"nauczyć się podstaw"},
+{eng:"put the theory into practice",pl:"zastosować teorię w praktyce"},
+{eng:"that's always a plus",pl:"to zawsze plus"},
+{eng:"watch online tutorials",pl:"oglądać samouczki online"},
+{eng:"catch up on",pl:"nadrabiać"},
+{eng:"come across",pl:"natknąć się"},
+{eng:"drop out",pl:"rzucić (np. szkołę)"},
+{eng:"figure out",pl:"zrozumieć"},
+{eng:"go on to do sth",pl:"dalej robić coś"},
+{eng:"go through",pl:"zapoznać się z czymś dokładnie"},
+{eng:"live up to expectations",pl:"spełniać oczekiwania"},
+{eng:"pick up",pl:"podłapać umiejętność"},
+{eng:"absorb information",pl:"przyswajać informacje"},
+{eng:"acquire a second language",pl:"opanować drugi język"},
+{eng:"adolescence",pl:"wiek dojrzewania"},
+{eng:"adulthood",pl:"dorosłość"},
+{eng:"be wise",pl:"być mądrym"},
+{eng:"distract",pl:"rozpraszać"},
+{eng:"have an extensive vocabulary",pl:"posiadać bogate słownictwo"},
+{eng:"in middle age",pl:"w średnim wieku"},
+{eng:"in your late teens",pl:"w wieku 18–19 lat"},
+{eng:"mature",pl:"dojrzały"},
+{eng:"mental arithmetic",pl:"arytmetyka mentalna"},
+{eng:"recall people's names",pl:"przypominać sobie imiona ludzi"},
+{eng:"retirement",pl:"przejście na emeryturę"},
+{eng:"the older generation",pl:"starsze pokolenie"},
+{eng:"get hold of sb",pl:"złapać / skontaktować się z kimś"},
+{eng:"get into sth",pl:"zainteresować się czymś"},
+{eng:"get off work",pl:"wyjść z pracy"},
+{eng:"get out",pl:"wyjść"},
+{eng:"get someone",pl:"odebrać kogoś"},
+{eng:"get to know",pl:"poznać"}
+],
+2:[
+{eng:"admittedly",pl:"wprawdzie"},
+{eng:"amazingly",pl:"zadziwiająco"},
+{eng:"basically",pl:"w zasadzie"},
+{eng:"hopefully",pl:"miejmy nadzieję"},
+{eng:"ideally",pl:"najlepiej by było"},
+{eng:"interestingly",pl:"co ciekawe"},
+{eng:"obviously",pl:"oczywiście"},
+{eng:"personally",pl:"osobiście"},
+{eng:"surprisingly",pl:"zaskakująco"},
+{eng:"unfortunately",pl:"niestety"},
+{eng:"be expelled",pl:"zostać wydalonym"},
+{eng:"be off school",pl:"być poza szkołą"},
+{eng:"be tutored",pl:"brać korepetycje"},
+{eng:"citizenship",pl:"obywatelstwo"},
+{eng:"correction tape",pl:"korektor w taśmie"},
+{eng:"clipboard",pl:"podkładka z klipsem"},
+{eng:"compass",pl:"cyrkiel"},
+{eng:"cram",pl:"wkuwać"},
+{eng:"design and technology",pl:"technika"},
+{eng:"drawing pins",pl:"pinezki"},
+{eng:"fall behind with",pl:"mieć zaległości"},
+{eng:"fineliner pen",pl:"cienkopis"},
+{eng:"hole punch",pl:"dziurkacz"},
+{eng:"humanities",pl:"nauki humanistyczne"},
+{eng:"philosophy",pl:"filozofia"},
+{eng:"protractor",pl:"kątomierz"},
+{eng:"ring binder",pl:"segregator"},
+{eng:"set square",pl:"ekierka"},
+{eng:"skip school",pl:"opuszczać lekcje"},
+{eng:"stapler",pl:"zszywacz"},
+{eng:"STEM",pl:"przedmioty ścisłe"},
+{eng:"social studies",pl:"studia społeczne"}
+],
+3:[
+{eng:"assertive",pl:"asertywny"},
+{eng:"be justified",pl:"być uzasadnionym"},
+{eng:"criticism",pl:"krytyka"},
+{eng:"judgment",pl:"ocena sytuacji"},
+{eng:"lose your temper",pl:"stracić panowanie nad sobą"},
+{eng:"maintain relationships",pl:"utrzymywać relacje"},
+{eng:"perspective",pl:"perspektywa"},
+{eng:"state of mind",pl:"stan umysłu"},
+{eng:"be natural",pl:"mieć wrodzone zdolności"},
+{eng:"be your real self",pl:"być prawdziwym sobą"},
+{eng:"build rapport",pl:"budować relacje"},
+{eng:"capitalise on sth",pl:"wykorzystać coś na swoją korzyść"},
+{eng:"cultural identity",pl:"tożsamość kulturowa"},
+{eng:"fulfil your potential",pl:"wykorzystać swój potencjał"},
+{eng:"have strict self-control",pl:"mieć dobrą samokontrolę"},
+{eng:"identify with",pl:"identyfikować się z"},
+{eng:"multicultural",pl:"wielokulturowy"},
+{eng:"push your boundaries",pl:"przekraczać swoje granice"},
+{eng:"self-esteem",pl:"poczucie własnej wartości"},
+{eng:"sense of belonging",pl:"poczucie przynależności"},
+{eng:"show leadership",pl:"wykazywać cechy przywódcze"},
+{eng:"social status",pl:"status społeczny"},
+{eng:"superior",pl:"lepszy / ponadprzeciętny"},
+{eng:"think outside the box",pl:"myśleć nieszablonowo"}
+],
+4:[
+{eng:"be expelled",pl:"zostać wydalonym"},
+{eng:"be off school",pl:"być poza szkołą"},
+{eng:"be tutored",pl:"brać korepetycje"},
+{eng:"citizenship",pl:"obywatelstwo"},
+{eng:"correction tape",pl:"korektor w taśmie"},
+{eng:"clipboard",pl:"podkładka z klipsem"},
+{eng:"compass",pl:"cyrkiel"},
+{eng:"cram",pl:"wkuwać"},
+{eng:"design and technology",pl:"technika"},
+{eng:"drawing pins",pl:"pinezki"},
+{eng:"fall behind with",pl:"mieć zaległości"},
+{eng:"fineliner pen",pl:"cienkopis"},
+{eng:"hole punch",pl:"dziurkacz"},
+{eng:"humanities",pl:"nauki humanistyczne"},
+{eng:"philosophy",pl:"filozofia"},
+{eng:"protractor",pl:"kątomierz"},
+{eng:"ring binder",pl:"segregator"},
+{eng:"set square",pl:"ekierka"},
+{eng:"skip school",pl:"opuszczać lekcje"},
+{eng:"stapler",pl:"zszywacz"},
+{eng:"STEM",pl:"przedmioty ścisłe"},
+{eng:"social studies",pl:"studia społeczne"}
+]
 };
 
 let currentStage = [], currentIndex = 0, score = 0, direction = "eng-pl";
@@ -177,6 +306,7 @@ function finish(){
 }
 
 function shuffle(array){ return array.sort(()=>Math.random()-0.5); }
+
 </script>
 
 </body>
